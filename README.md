@@ -84,7 +84,7 @@ These experiences reinforced the importance of systematic troubleshooting, confi
 
 - [x] **Milestone 1:** Network Foundation
 - [x] **Milestone 2:** VLANs & Inter-VLAN Routing
-- [ ] **Milestone 3:** Network Security Hardening (SSH, ACLs, Port Security)
+- [x] **Milestone 3:** Network Security Hardening (SSH, ACLs, Port Security)
 - [ ] **Milestone 4:** Network Services & Monitoring
 - [ ] **Milestone 5:** Security Validation & Final Documentation
 
