@@ -1,12 +1,15 @@
+
 # Cisco Enterprise Network Security Lab
 
 ## Project Overview
 
-A simulated enterprise network designed, configured, and secured using Cisco Packet Tracer. This project demonstrates practical networking, network security, infrastructure administration, and security monitoring skills aligned with Cisco CCNA and cybersecurity operations.
+A simulated enterprise network designed, implemented, secured, and validated using Cisco Packet Tracer. This project demonstrates hands-on experience in network engineering, infrastructure administration, network security, and security operations.
 
-The network implements departmental segmentation, secure administrative access, access control policies, centralized network services, and security event monitoring.
+The network incorporates departmental segmentation, secure administrative access, least-privilege access controls, centralized network services, and security event monitoring.
 
-**Project Status:** In Progress — Milestone 4 of 5 Complete
+**Project Status:** Complete — All 5 Milestones Finished
+
+**Final Validation:** 32/32 Acceptance Checks Passed
 
 ## Network Topology
 
@@ -14,14 +17,14 @@ The network implements departmental segmentation, secure administrative access, 
 
 ### Infrastructure
 
-- 1 Cisco enterprise router
+- 1 enterprise router
 - 1 core switch
 - 3 departmental access switches
 - 6 departmental workstations
 - 1 centralized network services server
 - 1 unauthorized test device for security validation
 
-## Network Segmentation
+## Network Architecture
 
 | VLAN | Department | Subnet | Default Gateway |
 |---|---|---|---|
@@ -32,37 +35,7 @@ The network implements departmental segmentation, secure administrative access, 
 | 99 | Management | 192.168.99.0/24 | 192.168.99.1 |
 | 999 | Parking Lot | N/A | N/A |
 
-## Technical Skills Demonstrated
-
-### Networking
-- IPv4 addressing and subnetting
-- VLAN segmentation and 802.1Q trunking
-- Router-on-a-stick inter-VLAN routing
-- Switch virtual interfaces and management VLANs
-- Network connectivity troubleshooting
-
-### Network Security
-- SSH-based remote administration
-- Standard and extended access control lists
-- Sticky MAC address port security
-- Unused interface hardening
-- Management access restrictions
-- Service-specific traffic filtering
-- Server attack surface reduction
-
-### Network Services and Security Operations
-- Centralized DHCP and DHCP relay
-- Internal DNS configuration
-- Centralized NTP synchronization
-- Centralized Syslog collection
-- Security event correlation
-- Incident investigation and remediation
-
-## VLANs and Inter-VLAN Routing
-
-Implemented departmental VLANs, configured trunk links with restricted VLAN membership, and established inter-VLAN routing through router subinterfaces.
-
-A dedicated management VLAN separates infrastructure administration from departmental user traffic.
+The network uses a hierarchical switching architecture with router-on-a-stick inter-VLAN routing, restricted 802.1Q trunk links, and a dedicated management VLAN.
 
 ![VLAN Configuration](screenshots/VLAN%20Configuration.png)
 
@@ -70,44 +43,63 @@ A dedicated management VLAN separates infrastructure administration from departm
 
 ![Inter-VLAN Connectivity](screenshots/inter-vlan-connectivity2.png)
 
-## Network Security Hardening
+## Technical Skills Demonstrated
 
-Implemented multiple layers of security to restrict unauthorized access and reduce the network's attack surface.
+| Networking | Network Security | Security Operations |
+|---|---|---|
+| IPv4 addressing and subnetting | Standard and extended ACLs | Centralized Syslog |
+| VLAN segmentation | SSH hardening | Security event analysis |
+| 802.1Q trunking | Port security | Incident investigation |
+| Inter-VLAN routing | Management access restrictions | Incident remediation |
+| DHCP relay | Least-privilege access control | Security control validation |
+| DNS and NTP | Server hardening | Residual risk assessment |
+
+## Network Security Implementation
+
+Implemented layered security controls to restrict unauthorized access, enforce departmental isolation, and reduce the network's attack surface.
 
 | Security Control | Implementation |
 |---|---|
-| Secure Administration | SSHv2 with local authentication; Telnet disabled |
-| Port Security | Sticky MAC addresses, maximum one MAC, shutdown violation mode |
-| Unused Ports | Assigned to VLAN 999 and administratively disabled |
-| Departmental Isolation | Extended ACLs restricting HR and Finance traffic |
-| Management Access | SSH restricted to the authorized IT workstation |
-| Service Restrictions | Departmental server access limited to approved protocols |
-| Server Hardening | Unnecessary services disabled |
+| Secure Administration | SSHv2 with local authentication and disabled Telnet access |
+| Port Security | Sticky MAC addresses, one MAC per protected interface, and shutdown violation mode |
+| Unused Interface Hardening | 90 unused interfaces assigned to VLAN 999 and administratively disabled |
+| Departmental Isolation | Extended ACLs restricting unauthorized HR and Finance traffic |
+| Management Access | SSH access restricted to a designated IT administrative workstation |
+| Service-Specific Filtering | Departmental access to the server limited to approved protocols |
+| Server Hardening | Unnecessary network services disabled |
 
 ### Port Security
+
+Configured port security across seven endpoint-facing interfaces to prevent unauthorized device connections.
 
 ![Port Security](screenshots/port-security.png)
 
 ### Unused Interface Hardening
 
+Isolated and disabled unused switch interfaces to reduce opportunities for unauthorized physical network access.
+
 ![Unused Port Hardening](screenshots/unused-port-hardening.png)
 
 ### Management Access Restrictions
+
+Restricted remote administrative access to a designated IT workstation using standard ACLs applied to VTY lines.
 
 ![Management Access Restrictions](screenshots/management-access-restrictions.png)
 
 ## Centralized Network Services
 
-Server1 (192.168.40.10) provides centralized network services across the enterprise.
+Configured a centralized server at 192.168.40.10 to provide essential network services.
 
-| Service | Protocol / Port | Implementation |
+| Service | Protocol / Port | Purpose |
 |---|---|---|
-| DHCP | UDP 67/68 | Centralized address assignment across departmental VLANs |
+| DHCP | UDP 67/68 | Dynamic IP assignment across departmental VLANs |
 | DNS | UDP/TCP 53 | Internal hostname resolution |
-| NTP | UDP 123 | Time synchronization across all five infrastructure devices |
-| Syslog | UDP 514 | Centralized infrastructure and security event collection |
+| NTP | UDP 123 | Consistent infrastructure timestamps |
+| Syslog | UDP 514 | Centralized network and security event collection |
 
-Five departmental workstations receive dynamic IP configurations through DHCP relay. The authorized IT administrative workstation retains a static IP address.
+Five departmental workstations receive dynamic IP configurations through DHCP relay, while the designated administrative workstation retains a static IP address.
+
+All five infrastructure devices synchronize with the centralized NTP server and forward Syslog messages to Server1.
 
 Unnecessary HTTP, HTTPS, FTP, TFTP, and email services were disabled to reduce the server's attack surface.
 
@@ -117,37 +109,11 @@ Unnecessary HTTP, HTTPS, FTP, TFTP, and email services were disabled to reduce t
 
 ### NTP Synchronization
 
-Synchronized all five infrastructure devices with a centralized NTP server to support consistent event timestamps and security log correlation.
-
 ![NTP Synchronization](screenshots/ntp-synchronization.png)
-
-## Centralized Security Monitoring
-
-Configured the router and all four switches to forward Syslog messages to Server1, enabling centralized visibility into network events and security violations.
-
-### Simulated Security Incident
-
-Conducted a controlled unauthorized device connection to validate preventive security controls and centralized monitoring.
-
-| Investigation Phase | Result |
-|---|---|
-| Detection | Unauthorized MAC address detected on SW-HR Fa0/1 |
-| Prevention | Port security placed the interface into secure-shutdown |
-| Monitoring | Security violation and error-disabled events received by Syslog |
-| Investigation | Reviewed event severity, interface status, and violation count |
-| Classification | True positive — unauthorized device successfully blocked |
-| Remediation | Removed unauthorized device and recovered the protected interface |
-| Validation | Authorized workstation connectivity restored and recovery events verified |
-
-The investigation demonstrated the relationship between preventive controls, centralized detection, incident analysis, and remediation.
-
-![Centralized Syslog](screenshots/centralized-syslog.png)
 
 ## Service-Specific Access Control
 
-Refined the existing extended ACLs to enforce least-privilege access to centralized network services.
-
-Replaced broad server permissions with protocol-specific rules while preserving DHCP functionality, DNS resolution, departmental isolation, and administrative connectivity.
+Refined departmental ACLs to replace broad server permissions with protocol-specific access rules while maintaining essential network functionality.
 
 | Destination / Service | HR | Finance |
 |---|---|---|
@@ -155,17 +121,52 @@ Replaced broad server permissions with protocol-specific rules while preserving 
 | DNS | Allowed | Allowed |
 | Server ICMP Echo | Allowed | Allowed |
 | Other Server Traffic | Denied | Denied |
-| Other Department | Denied | Denied |
-| Management VLAN | Denied | Denied |
+| Other Restricted Department | Denied | Denied |
 | IT-Initiated ICMP/TCP Responses | Allowed | Allowed |
+| Management VLAN | Denied | Denied |
 
-Validated both departmental ACLs through 20 functional and security checks, including verification of ACL match counters.
+Validated both departmental ACLs through 20 functional and security checks, including ACL match counter verification.
 
 ![Service-Specific ACLs](screenshots/service-specific-acls.png)
 
+## Security Monitoring and Incident Investigation
+
+Conducted a controlled unauthorized device connection to evaluate port security enforcement and centralized security monitoring.
+
+### Simulated Incident: Unauthorized Network Device
+
+| Investigation Phase | Result |
+|---|---|
+| Detection | Unauthorized MAC address detected on SW-HR Fa0/1 |
+| Prevention | Port security placed the interface into secure-shutdown |
+| Monitoring | Security violation and error-disabled events received by Syslog |
+| Investigation | Reviewed event severity, interface status, and violation counters |
+| Classification | True positive — unauthorized device blocked |
+| Remediation | Removed unauthorized device and recovered the interface |
+| Recovery | Authorized connectivity restored and recovery events verified |
+
+This exercise demonstrated the relationship between preventive security controls, centralized event collection, incident investigation, and remediation.
+
+![Centralized Syslog](screenshots/centralized-syslog.png)
+
+## Final Security Validation
+
+Conducted a final acceptance assessment to verify infrastructure functionality, security control effectiveness, and network service availability.
+
+| Assessment Category | Checks Passed |
+|---|---:|
+| Infrastructure and Connectivity | 12/12 |
+| Security Control Validation | 11/11 |
+| Network Services and Monitoring | 9/9 |
+| **Total** | **32/32** |
+
+All defined acceptance checks passed. Eight residual risks were also identified and assessed, with recommended mitigations documented for future production improvements.
+
+[View Full Security Validation and Risk Assessment](SECURITY-VALIDATION.md)
+
 ## Troubleshooting Experience
 
-Throughout the project, identified and resolved several network configuration issues:
+Identified and resolved configuration issues throughout the project, including:
 
 - VLAN and trunk configuration mismatches
 - Management interface connectivity issues
@@ -173,7 +174,8 @@ Throughout the project, identified and resolved several network configuration is
 - DHCP relay and broadcast filtering issues
 - NTP synchronization issues
 - Syslog forwarding configuration errors
-- Missing DHCP permissions during ACL refinement
+
+These challenges strengthened practical troubleshooting skills and reinforced a structured approach to network diagnostics and security validation.
 
 ## Project Milestones
 
@@ -181,37 +183,36 @@ Throughout the project, identified and resolved several network configuration is
 - [x] Milestone 2 — VLANs and Inter-VLAN Routing
 - [x] Milestone 3 — Network Security Hardening
 - [x] Milestone 4 — Network Services and Monitoring
-- [ ] Milestone 5 — Security Validation and Final Documentation
+- [x] Milestone 5 — Security Validation and Final Documentation
 
 ## Known Limitations
 
-- Cisco Packet Tracer provides limited simulation of production network infrastructure.
 - Extended ACLs provide stateless filtering rather than stateful firewall inspection.
-- MAC-based port security and IP-based management restrictions remain susceptible to spoofing.
-- Centralized NTP and Syslog rely on a single server.
-- NTP is unauthenticated, and traditional Syslog traffic is unencrypted.
-- Scheduled DHCP unicast lease renewal has not been independently validated.
+- MAC-based port security and IP-based access restrictions remain susceptible to spoofing.
+- Centralized infrastructure introduces single points of failure.
+- Traditional Syslog is unencrypted, and NTP is unauthenticated.
+- Scheduled DHCP unicast lease renewal was not independently validated.
 - SNMP was evaluated but omitted due to simulation limitations.
-- Centralized Syslog provides basic event collection rather than full SIEM functionality.
+- Testing was limited to a simulated environment and defined acceptance requirements.
 
-## Next Steps
+## Future Enhancements
 
-- Conduct comprehensive end-to-end security validation.
-- Verify security controls and network service availability.
-- Evaluate residual security risks and potential improvements.
-- Finalize project documentation.
-- Publish the completed Packet Tracer project file.
+Potential production-oriented improvements include:
+
+- Stateful firewall implementation
+- SIEM integration and automated alerting
+- 802.1X network access control
+- DHCP snooping and IP Source Guard
+- Infrastructure redundancy and failover
+- Additional network microsegmentation
+- Secure logging and authenticated time synchronization
+
+## Project File
+
+The completed Cisco Packet Tracer project is available for download, inspection, and testing.
+
+[Download Cisco Enterprise Network Security Lab (.pkt)](packet-tracer/cisco-enterprise-security-lab.pkt)
 
 ## Tools and Technologies
 
-- Cisco Packet Tracer
-- Cisco IOS
-- TCP/IP
-- VLANs and 802.1Q
-- SSH
-- DHCP
-- DNS
-- NTP
-- Syslog
-- Standard and Extended ACLs
-- GitHub
+Cisco Packet Tracer | Cisco IOS | TCP/IP | VLANs | 802.1Q | SSH | ACLs | DHCP | DNS | NTP | Syslog | GitHub
