@@ -211,7 +211,7 @@ Potential production-oriented improvements include:
 
 The completed Cisco Packet Tracer project is available for download, inspection, and testing.
 
-[Download Cisco Enterprise Network Security Lab (.pkt)](packet-tracer/cisco-enterprise-security-lab.pkt)
+[Download Cisco Enterprise Network Security Lab (.pkt)](packet-tracer/Secure-Enterprise-Network.pkt)
 
 ## Tools and Technologies
 
